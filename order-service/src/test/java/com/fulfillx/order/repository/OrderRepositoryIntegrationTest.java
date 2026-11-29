@@ -4,6 +4,7 @@ import com.fulfillx.order.domain.model.Money;
 import com.fulfillx.order.domain.model.Order;
 import com.fulfillx.order.domain.model.OrderItem;
 import com.fulfillx.order.domain.model.ShippingAddress;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -13,6 +14,7 @@ import java.math.BigDecimal;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
+@Tag("integration")
 @SpringBootTest
 @Transactional
 public class OrderRepositoryIntegrationTest {

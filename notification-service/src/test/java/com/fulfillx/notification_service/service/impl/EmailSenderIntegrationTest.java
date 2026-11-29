@@ -10,7 +10,9 @@ import org.springframework.mail.javamail.JavaMailSender;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import org.junit.jupiter.api.Tag;
 
+@Tag("external")
 @SpringBootTest
 class EmailSenderIntegrationTest {
 

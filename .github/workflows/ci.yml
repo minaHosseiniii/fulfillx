@@ -1,0 +1,55 @@
+
+name: FulfillX CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.module }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        module:
+          - customer-service
+          - order-service
+          - catalog-service
+          - inventory-service
+          - payment-service
+          - delivery-service
+          - notification-service
+          - api-gateway
+          - config-server
+          - discovery-server
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: ${{ matrix.module }}/pom.xml
+
+      - name: Build and test
+        working-directory: ${{ matrix.module }}
+        shell: bash
+        run: |
+          if [ "${{ matrix.module }}" = "notification-service" ]; then
+            ./mvnw --batch-mode --no-transfer-progress clean verify \
+              -Dexcluded.test.groups=integration,external
+          elif [ "${{ matrix.module }}" != "config-server" ] && \
+               [ "${{ matrix.module }}" != "discovery-server" ]; then
+            ./mvnw --batch-mode --no-transfer-progress clean verify \
+              -Dexcluded.test.groups=integration
+          else
+            ./mvnw --batch-mode --no-transfer-progress clean verify
+          fi

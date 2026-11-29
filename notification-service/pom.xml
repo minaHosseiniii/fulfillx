@@ -25,6 +25,9 @@
 		<mapstruct.version>1.6.3</mapstruct.version>
 		<lombok.version>1.18.42</lombok.version>
 		<lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
+
+		<!-- Test filtering: run all tests locally by default -->
+		<excluded.test.groups>none</excluded.test.groups>
 	</properties>
 
 	<dependencyManagement>
@@ -156,6 +159,7 @@
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-starter-openfeign</artifactId>
 		</dependency>
+
 	</dependencies>
 
 	<build>
@@ -176,21 +180,18 @@
 
 					<annotationProcessorPaths>
 
-						<!-- Lombok must be available to the compiler -->
 						<path>
 							<groupId>org.projectlombok</groupId>
 							<artifactId>lombok</artifactId>
 							<version>${lombok.version}</version>
 						</path>
 
-						<!-- Integrates Lombok with MapStruct -->
 						<path>
 							<groupId>org.projectlombok</groupId>
 							<artifactId>lombok-mapstruct-binding</artifactId>
 							<version>${lombok-mapstruct-binding.version}</version>
 						</path>
 
-						<!-- MapStruct implementation generator -->
 						<path>
 							<groupId>org.mapstruct</groupId>
 							<artifactId>mapstruct-processor</artifactId>
@@ -198,6 +199,15 @@
 						</path>
 
 					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
+
+			<!-- JUnit test filtering -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<configuration>
+					<excludedGroups>${excluded.test.groups}</excludedGroups>
 				</configuration>
 			</plugin>
 

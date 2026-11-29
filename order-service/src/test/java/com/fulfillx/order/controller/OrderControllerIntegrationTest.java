@@ -4,6 +4,7 @@ import com.fulfillx.order.domain.dto.CreateOrderItemRequest;
 import com.fulfillx.order.domain.dto.CreateOrderRequest;
 import com.fulfillx.order.domain.dto.ShippingAddressRequest;
 import com.fulfillx.order.repository.OrderRepository;
+import org.junit.jupiter.api.Tag;
 import org.springframework.http.MediaType;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +20,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+@Tag("integration")
 @SpringBootTest
 @AutoConfigureMockMvc
 public class OrderControllerIntegrationTest {
