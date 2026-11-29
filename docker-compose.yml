@@ -208,7 +208,7 @@ services:
         condition: service_healthy
 
   prometheus:
-    image: prom/prometheus:latest
+    image: prom/prometheus:v3.16.0
     container_name: fulfillx-prometheus
     ports:
       - "9090:9090"
@@ -223,7 +223,7 @@ services:
     restart: unless-stopped
 
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:13.3.2
     container_name: fulfillx-grafana
     ports:
       - "3000:3000"
