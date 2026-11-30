@@ -2,7 +2,7 @@
 
 **FulfillX** is a microservices-based order fulfillment platform built with Java 17, Spring Boot, and Spring Cloud.
 
-The project demonstrates the design and implementation of a distributed backend system, focusing on microservices architecture, inter-service communication, distributed transaction management, security, fault tolerance, caching, and observability.
+The project demonstrates the design and implementation of a distributed backend system, focusing on microservices architecture, inter-service communication, distributed transaction management, security, fault tolerance, caching, observability, and automated testing.
 
 ## Architecture Overview
 
@@ -59,21 +59,17 @@ FulfillX applies distributed system patterns to address challenges related to da
 
 ### Saga Pattern — Choreography-Based
 
-FulfillX implements the **Choreography-based Saga pattern** to manage distributed business transactions across multiple services.
+FulfillX implements the **Choreography-based Saga pattern** to coordinate distributed business workflows across multiple services.
 
 Instead of relying on a central orchestrator, participating services coordinate the workflow through domain events exchanged via Apache Kafka.
 
 Each service executes its own local transaction and publishes events that trigger subsequent actions in other services.
 
-Compensating transactions are used to handle failures and maintain business consistency across the distributed workflow.
-
 ### Transactional Outbox Pattern
 
 The **Transactional Outbox pattern** addresses the dual-write problem that occurs when a service needs to update its database and publish an event.
 
-Business data changes and outgoing events are persisted within the same local database transaction.
-
-The events can then be published to Kafka, helping ensure reliable event publication and consistency between database changes and outgoing messages.
+Business data changes and outgoing events are persisted within the same local database transaction. The events can then be published to Kafka through the Outbox mechanism.
 
 ### Idempotency
 
@@ -130,6 +126,38 @@ The monitoring infrastructure is currently configured to scrape metrics from the
 
 Additional application and infrastructure metrics can be incorporated as the monitoring setup evolves.
 
+## Continuous Integration (CI)
+
+FulfillX uses **GitHub Actions** to automate the build and test process.
+
+The CI workflow is triggered by pushes and pull requests targeting the `main` and `master` branches.
+
+A matrix-based workflow independently builds and verifies all ten Maven modules:
+
+- Customer Service
+- Order Service
+- Catalog Service
+- Inventory Service
+- Payment Service
+- Delivery Service
+- Notification Service
+- API Gateway
+- Config Server
+- Discovery Server
+
+The workflow uses **Java 17 (Temurin)** and Maven Wrapper to build and test each module.
+
+The CI pipeline includes:
+
+- Independent module builds
+- Automated test execution
+- Maven verification
+- Maven dependency caching
+
+Integration tests requiring external infrastructure and tests tagged for external dependencies are excluded from the CI workflow. These tests remain part of the project and can be executed separately in a suitable local environment.
+
+The current pipeline focuses on continuous integration. Automated container image publishing and deployment are not part of the current implementation.
+
 ## Technology Stack
 
 ### Backend
@@ -171,13 +199,13 @@ Additional application and infrastructure metrics can be incorporated as the mon
 - Docker
 - Docker Compose
 - Maven
+- GitHub Actions
 
 ## Running Locally
 
 ### Prerequisites
 
 - Java 17
-- Maven
 - Docker
 - Docker Compose
 
@@ -227,8 +255,10 @@ http://localhost:8080/swagger-ui/index.html
 Navigate to the required service module and execute:
 
 ```bash
-mvn clean test
+./mvnw clean verify
 ```
+
+This runs the module's Maven verification lifecycle, including its configured tests.
 
 ## Monitoring Endpoints
 
@@ -267,9 +297,13 @@ FulfillX/
 ├── api-gateway/
 ├── config-server/
 ├── discovery-server/
+├── config-repo/
 ├── monitoring/
 │   └── prometheus/
 ├── postman/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── docker-compose.yml
 ├── .env.example
 ├── .gitignore
@@ -285,7 +319,7 @@ FulfillX is a practical backend engineering project designed to demonstrate:
 - Synchronous and asynchronous inter-service communication
 - Event-driven architecture with Kafka
 - Choreography-based Saga
-- Reliable event publishing with Transactional Outbox
+- Transactional Outbox pattern
 - Idempotent message processing
 - Authentication and authorization
 - Fault tolerance and resilience
@@ -293,3 +327,4 @@ FulfillX is a practical backend engineering project designed to demonstrate:
 - Application observability and monitoring
 - Containerized infrastructure
 - Automated testing
+- Continuous Integration with GitHub Actions
